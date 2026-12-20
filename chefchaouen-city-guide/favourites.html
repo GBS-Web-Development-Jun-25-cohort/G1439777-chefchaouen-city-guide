@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Runs before the page is drawn: tells the CSS that JavaScript is on,
+       so the mobile menu starts collapsed and the layout does not jump. -->
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+  <title>My Places | Chaouen Guide</title>
+  <meta name="description" content="Your saved Chefchaouen attractions. Build a shortlist of places to visit and plan your trip.">
+  <meta name="author" content="Chaouen Guide">
+  <meta name="theme-color" content="#0d2440">
+
+  <!-- Open Graph: how the page looks when shared on social media -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chaouen Guide">
+  <meta property="og:title" content="My Places | Chaouen Guide">
+  <meta property="og:description" content="Your saved Chefchaouen attractions. Build a shortlist of places to visit and plan your trip.">
+  <meta property="og:image" content="images/hero.webp">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="media/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Scripts use "defer" so they run after the HTML has loaded -->
+  <script src="js/analytics.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body data-page="favourites">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <img src="media/logo.svg" alt="" width="40" height="40">
+        <span class="logo__text">
+          <span class="logo__name">Chaouen Guide</span>
+          <span class="logo__tagline">The Blue Pearl of Morocco</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-menu">
+        <span class="nav-toggle__icon" aria-hidden="true"></span>
+        Menu
+      </button>
+
+      <nav class="main-nav" aria-label="Main">
+        <ul class="main-nav__list" id="main-menu">
+        <li><a class="main-nav__link" href="index.html">Home</a></li>
+        <li><a class="main-nav__link" href="attractions.html">Attractions</a></li>
+        <li><a class="main-nav__link" href="about.html">About the City</a></li>
+        <li><a class="main-nav__link" href="favourites.html" aria-current="page">My Places <span class="count-badge js-fav-count">0</span><span class="visually-hidden"> saved</span></a></li>
+        <li><a class="main-nav__link" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  <main id="main">
+    <section class="page-banner" aria-labelledby="page-title">
+      <div class="container">
+        <h1 id="page-title">My Places</h1>
+        <p>Your shortlist of places to see in Chefchaouen. Saved places stay in this browser.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="favourites-heading">
+      <div class="container">
+        <div class="results-bar">
+          <h2 id="favourites-heading" tabindex="-1">
+            You have <span class="js-fav-count">0</span> <span class="js-fav-label">saved places</span>
+          </h2>
+          <button class="btn btn--danger" type="button" id="clear-favourites" hidden>Remove all</button>
+        </div>
+
+        <div class="empty-state" id="favourites-empty">
+          <h3>No saved places yet</h3>
+          <p>Press “Add to favourites” on any attraction to save it here.</p>
+          <a class="btn btn--primary" href="attractions.html">Browse attractions</a>
+        </div>
+
+        <div class="card-grid" id="favourite-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Attraction detail view: filled in by script.js when "View details" is pressed -->
+  <dialog class="detail" id="detail-dialog" aria-labelledby="detail-title">
+    <button class="detail__close" type="button" aria-label="Close details">
+      <span aria-hidden="true">×</span>
+    </button>
+    <img class="detail__image" alt="" width="800" height="450">
+    <div class="detail__body">
+      <h2 id="detail-title">Attraction</h2>
+      <dl class="detail__meta">
+        <div><dt>Category</dt> <dd class="detail__category"></dd></div>
+        <div><dt>Area</dt> <dd class="detail__area"></dd></div>
+      </dl>
+      <h3>Good to know</h3>
+      <ul class="detail__list"></ul>
+      <p class="detail__tip"><strong>Visitor tip:</strong> <span class="detail__tip-text"></span></p>
+      <div class="detail__actions">
+        <button class="btn btn--primary btn--fav detail__fav" type="button" data-action="favourite" data-id="" aria-pressed="false">
+          <span class="btn__icon" aria-hidden="true">♥</span>
+          <span class="btn-label">Add to favourites</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <section aria-labelledby="footer-about">
+          <h2 id="footer-about">Chaouen Guide</h2>
+          <p>An independent visitor guide to Chefchaouen, the blue-washed mountain town in northern Morocco. Built as a student web development project.</p>
+        </section>
+        <nav aria-labelledby="footer-explore">
+          <h2 id="footer-explore">Explore</h2>
+          <ul class="footer-links">
+            <li><a href="attractions.html">All attractions</a></li>
+            <li><a href="attractions.html?category=landmark">Landmarks</a></li>
+            <li><a href="attractions.html?category=park">Parks &amp; nature</a></li>
+            <li><a href="favourites.html">My Places</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-plan">
+          <h2 id="footer-plan">Plan your visit</h2>
+          <ul class="footer-links">
+            <li><a href="about.html">About the city</a></li>
+            <li><a href="about.html#tips">Visitor tips</a></li>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="about.html#credits">Photo credits</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="site-footer__bottom">&copy; <span class="js-year">2026</span> Chaouen Guide. Photos from Wikimedia Commons, used under their Creative Commons licences.</p>
+    </div>
+  </footer>
+</body>
+</html>
