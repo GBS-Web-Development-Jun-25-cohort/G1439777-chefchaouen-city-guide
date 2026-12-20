@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Runs before the page is drawn: tells the CSS that JavaScript is on,
+       so the mobile menu starts collapsed and the layout does not jump. -->
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+  <title>Contact Us | Chaouen Guide</title>
+  <meta name="description" content="Send the Chaouen Guide team a question about visiting Chefchaouen, from planning your trip to finding the best viewpoints.">
+  <meta name="author" content="Chaouen Guide">
+  <meta name="theme-color" content="#0d2440">
+
+  <!-- Open Graph: how the page looks when shared on social media -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chaouen Guide">
+  <meta property="og:title" content="Contact Us | Chaouen Guide">
+  <meta property="og:description" content="Send the Chaouen Guide team a question about visiting Chefchaouen, from planning your trip to finding the best viewpoints.">
+  <meta property="og:image" content="images/hero.webp">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="media/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Scripts use "defer" so they run after the HTML has loaded -->
+  <script src="js/analytics.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body data-page="contact">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <img src="media/logo.svg" alt="" width="40" height="40">
+        <span class="logo__text">
+          <span class="logo__name">Chaouen Guide</span>
+          <span class="logo__tagline">The Blue Pearl of Morocco</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-menu">
+        <span class="nav-toggle__icon" aria-hidden="true"></span>
+        Menu
+      </button>
+
+      <nav class="main-nav" aria-label="Main">
+        <ul class="main-nav__list" id="main-menu">
+        <li><a class="main-nav__link" href="index.html">Home</a></li>
+        <li><a class="main-nav__link" href="attractions.html">Attractions</a></li>
+        <li><a class="main-nav__link" href="about.html">About the City</a></li>
+        <li><a class="main-nav__link" href="favourites.html">My Places <span class="count-badge js-fav-count">0</span><span class="visually-hidden"> saved</span></a></li>
+        <li><a class="main-nav__link" href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  <main id="main">
+    <section class="page-banner" aria-labelledby="page-title">
+      <div class="container">
+        <h1 id="page-title">Contact us</h1>
+        <p>Planning a visit? Send us a question and we will reply as soon as we can.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-layout">
+        <div>
+          <div class="alert alert--error" id="form-summary" tabindex="-1" hidden>
+            <h2>There is a problem with your enquiry</h2>
+            <ul></ul>
+          </div>
+
+          <div class="alert alert--success" id="form-success" tabindex="-1" role="status" hidden>
+            <h2>Thank you, <span id="success-name"></span>!</h2>
+            <p>Your enquiry is ready. This is a student project with no server, so the message has not been sent anywhere.</p>
+          </div>
+
+          <form class="form" id="contact-form" novalidate aria-labelledby="form-title">
+            <h2 id="form-title">Send an enquiry</h2>
+            <p class="form__hint">Fields marked <span class="required" aria-hidden="true">*</span><span class="visually-hidden">with a star</span> are required.</p>
+
+            <div class="form__row">
+              <div class="form__group">
+                <label for="name">Your name <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+                <p class="form__error" id="name-error" hidden></p>
+              </div>
+
+              <div class="form__group">
+                <label for="email">Email address <span class="required" aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+                <p class="form__error" id="email-error" hidden></p>
+              </div>
+            </div>
+
+            <div class="form__row">
+              <div class="form__group">
+                <label for="topic">What is your enquiry about? <span class="required" aria-hidden="true">*</span></label>
+                <select id="topic" name="topic" required aria-describedby="topic-error">
+                  <option value="">Choose a topic</option>
+                  <option value="planning">Planning a trip</option>
+                  <option value="attractions">Attractions and opening times</option>
+                  <option value="tours">Guided walks and day trips</option>
+                  <option value="feedback">Feedback on this website</option>
+                  <option value="other">Something else</option>
+                </select>
+                <p class="form__error" id="topic-error" hidden></p>
+              </div>
+
+              <div class="form__group">
+                <label for="visit-date">When are you visiting? (optional)</label>
+                <input type="date" id="visit-date" name="visit-date" aria-describedby="visit-date-error">
+                <p class="form__error" id="visit-date-error" hidden></p>
+              </div>
+            </div>
+
+            <div class="form__group">
+              <label for="message">Your message <span class="required" aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" rows="6" required aria-describedby="message-count message-error"></textarea>
+              <p class="form__hint" id="message-count">0 characters (minimum 20)</p>
+              <p class="form__error" id="message-error" hidden></p>
+            </div>
+
+            <div class="form__group">
+              <div class="form__check">
+                <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
+                <label for="consent">I agree that Chaouen Guide may use my email address to reply to this enquiry. <span class="required" aria-hidden="true">*</span></label>
+              </div>
+              <p class="form__error" id="consent-error" hidden></p>
+            </div>
+
+            <div>
+              <button class="btn btn--primary" type="submit">Send enquiry</button>
+            </div>
+          </form>
+        </div>
+
+        <aside aria-labelledby="contact-details-title">
+          <h2 id="contact-details-title">Other ways to reach us</h2>
+          <dl class="contact-info">
+            <dt>Email</dt>
+            <dd><a href="mailto:hello@chaouen-guide.example">hello@chaouen-guide.example</a></dd>
+            <dt>Where we are</dt>
+            <dd>An online guide to Chefchaouen, Morocco</dd>
+            <dt>Reply time</dt>
+            <dd>Usually within 2 working days</dd>
+          </dl>
+          <p>Looking for ideas first? Browse the <a href="attractions.html">attractions</a> or read our <a href="about.html#tips">visitor tips</a>.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <section aria-labelledby="footer-about">
+          <h2 id="footer-about">Chaouen Guide</h2>
+          <p>An independent visitor guide to Chefchaouen, the blue-washed mountain town in northern Morocco. Built as a student web development project.</p>
+        </section>
+        <nav aria-labelledby="footer-explore">
+          <h2 id="footer-explore">Explore</h2>
+          <ul class="footer-links">
+            <li><a href="attractions.html">All attractions</a></li>
+            <li><a href="attractions.html?category=landmark">Landmarks</a></li>
+            <li><a href="attractions.html?category=park">Parks &amp; nature</a></li>
+            <li><a href="favourites.html">My Places</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-plan">
+          <h2 id="footer-plan">Plan your visit</h2>
+          <ul class="footer-links">
+            <li><a href="about.html">About the city</a></li>
+            <li><a href="about.html#tips">Visitor tips</a></li>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="about.html#credits">Photo credits</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="site-footer__bottom">&copy; <span class="js-year">2026</span> Chaouen Guide. Photos from Wikimedia Commons, used under their Creative Commons licences.</p>
+    </div>
+  </footer>
+</body>
+</html>
